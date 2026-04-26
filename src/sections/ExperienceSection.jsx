@@ -23,6 +23,7 @@ function TimelineItem({ item, index, total }) {
     }}>
       {/* Left content */}
       <motion.div
+        className={`timeline-left ${!isLeft ? 'is-empty' : ''}`}
         initial={{ opacity: 0, x: -40 }}
         animate={inView ? { opacity: 1, x: 0 } : {}}
         transition={{ duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
@@ -34,7 +35,7 @@ function TimelineItem({ item, index, total }) {
       </motion.div>
 
       {/* Center timeline */}
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative' }}>
+      <div className="timeline-center" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative' }}>
         <motion.div
           initial={{ scale: 0 }}
           animate={inView ? { scale: 1 } : {}}
@@ -67,6 +68,7 @@ function TimelineItem({ item, index, total }) {
 
       {/* Right content */}
       <motion.div
+        className={`timeline-right ${isLeft ? 'is-empty' : ''}`}
         initial={{ opacity: 0, x: 40 }}
         animate={inView ? { opacity: 1, x: 0 } : {}}
         transition={{ duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
@@ -339,12 +341,19 @@ export default function ExperienceSection() {
           .timeline-container > div {
             grid-template-columns: 40px 1fr !important;
           }
-          .timeline-container > div > div:first-child {
-            display: none !important;
+          .timeline-container .timeline-left,
+          .timeline-container .timeline-right {
+            grid-column: 2 !important;
+            grid-row: 1 !important;
+            padding: 0 0 40px 16px !important;
+            justify-content: flex-start !important;
           }
-          .timeline-container > div > div:last-child {
-            display: flex !important;
-            padding-left: 16px !important;
+          .timeline-container .timeline-center {
+            grid-column: 1 !important;
+            grid-row: 1 !important;
+          }
+          .is-empty {
+            display: none !important;
           }
         }
       `}</style>
